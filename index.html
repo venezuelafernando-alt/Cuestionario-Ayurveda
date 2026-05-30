@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuestionario Ayurveda con Explicación de Resultados</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .instructions {
+            background-color: #eef2f7;
+            border-left: 5px solid #2980b9;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 4px;
+        }
+        .instructions ul {
+            margin: 8px 0;
+            padding-left: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+        th {
+            background-color: #2c3e50;
+            color: white;
+            font-weight: 600;
+        }
+        tr:nth-child(even) td {
+            background-color: #f8fafc;
+        }
+        tr:hover td {
+            background-color: #f1f5f9;
+        }
+        .cell-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+            min-height: 85px;
+        }
+        .text-desc {
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        select {
+            padding: 6px;
+            border-radius: 4px;
+            border: 1px solid #cbd5e1;
+            background-color: #fff;
+            font-size: 14px;
+            width: 100%;
+            box-sizing: border-box;
+            cursor: pointer;
+        }
+        .btn-container {
+            text-align: center;
+            margin-top: 25px;
+        }
+        button {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        button:hover {
+            background-color: #219653;
+        }
+        #result-box {
+            margin-top: 35px;
+            padding: 25px;
+            background-color: #fffaf0;
+            border: 1px solid #feebc8;
+            border-radius: 8px;
+            display: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+        #result-title {
+            color: #dd6b20;
+            margin-top: 0;
+            font-size: 20px;
+            border-bottom: 2px solid #fbd38d;
+            padding-bottom: 10px;
+        }
+        .scores-summary {
+            background: #fff;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            border: 1px solid #edf2f7;
+            display: inline-block;
+        }
+        .explanation-box {
+            background-color: #f0fff4;
+            border-left: 4px solid #38a169;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .disclaimer {
+            font-style: italic;
+            margin-top: 20px;
+            color: #4a5568;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 15px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Cuestionario de Evaluación Corporal y Emocional</h1>
+
+    <div class="instructions">
+        Instrucciones para el usuario: Lee atentamente cada fila. Coloca un puntaje del <strong>0 al 2</strong> en el casillero que mejor describa cómo te sientes y cómo es tu cuerpo <strong>en la actualidad</strong>:
+        <ul>
+            <li><strong>0:</strong> No me identifica en absoluto.</li>
+            <li><strong>1:</strong> Me identifica parcialmente o a veces.</li>
+            <li><strong>2:</strong> Me identifica totalmente (es mi tendencia clara).</li>
+        </ul>
+        (Nota: Puedes puntuar más de una columna por fila si sientes que compartes rasgos).
+    </div>
+
+    <form id="ayurvedaForm">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 22%;">Aspecto a Evaluar</th>
+                    <th style="width: 26%;">Columna V (Vata)</th>
+                    <th style="width: 26%;">Columna P (Pitta)</th>
+                    <th style="width: 26%;">Columna K (Kapha)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. Estructura y Peso</strong></td>
+                    <td>
+                        <div class="cell-content">
+                            <div class="text-desc">Delgado, contextura fina. Me cuesta ganar peso.</div>
+                            <select class="colV"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="cell-content">
+                            <div class="text-desc">Medio, musculatura definida. Gano/pierdo peso fácil.</div>
+                            <select class="colP"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="cell-content">
+                            <div class="text-desc">Grande, estructura sólida. Gano peso muy fácil, cuesta bajar.</div>
+                            <select class="colK"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>2. Piel y Tacto</strong></td>
+                    <td>
+                        <div class="cell-content">
+                            <div class="text-desc">Seca, áspera, fría o quebradiza.</div>
+                            <select class="colV"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="cell-content">
+                            <div class="text-desc">Cálida, sensible, tendencia al enrojecimiento u oleosa.</div>
+                            <select class="colP"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="cell-content">
+                            <div class="text-desc">Suave, gruesa, fría, pálida o propensa a retener líquido.</div>
+                            <select class="colK"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>3. Energía y Ritmo</strong></td>
+                    <td>
+                        <div class="cell-content">
+                            <div class="text-desc">Alta pero inconstante. Picos de entusiasmo y fatiga rápida.</div>
+                            <select class="colV"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="cell-content">
+                            <div class="text-desc">Buena energía, enfocada y competitiva. Me cuesta parar.</div>
+                            <select class="colP"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="cell-content">
+                            <div class="text-desc">Ritmo lento, pausado y constante. Tendencia a la inercia.</div>
+                            <select class="colK"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>4. Digestión (Agni)</strong></td>
+                    <td>
+                        <div class="cell-content">
+                            <div class="text-desc">Irregular. A veces tengo hambre, a veces no. Muchos gases o distensión.</div>
+                            <select class="colV"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="cell-content">
+                            <div class="text-desc">Fuerte y voraz. Si no como a tiempo, me irrito. Acidez frecuente.</div>
+                            <select class="colP"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="cell-content">
+                            <div class="text-desc">Lenta y pesada. Siento pesadez mucho tiempo después de comer.</div>
+                            <select class="colK"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>5. Clima y Temperatura</strong></td>
+                    <td>
+                        <div class="cell-content">
+                            <div class="text-desc">Prefiero el calor húmedo. Odio el frío seco y el viento.</div>
+                            <select class="colV"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="cell-content">
+                            <div class="text-desc">Prefiero el clima fresco. Sufro mucho el calor y sudo fácil.</div>
+                            <select class="colP"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="cell-content">
+                            <div class="text-desc">Prefiero el clima cálido y seco. Me apaga el frío húmedo.</div>
+                            <select class="colK"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>6. Sueño</strong></td>
+                    <td>
+                        <div class="cell-content">
+                            <div class="text-desc">Ligero, interrumpido, me cuesta conciliar el sutil descanso.</div>
+                            <select class="colV"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="cell-content">
+                            <div class="text-desc">Moderado pero variable. Si me estreso, sueño con trabajo o desafíos.</div>
+                            <select class="colP"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="cell-content">
+                            <div class="text-desc">Profundo, pesado y prolongado. Me cuesta despertarme.</div>
+                            <select class="colK"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>7. Mente y Habla</strong></td>
+                    <td>
+                        <div class="cell-content">
+                            <div class="text-desc">Mente rápida, hablo veloz y frecuentemente. Cambio de tema fácil.</div>
+                            <select class="colV"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="cell-content">
+                            <div class="text-desc">Preciso, directo al grano al hablar. Discurso articulado y agudo.</div>
+                            <select class="colP"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="cell-content">
+                            <div class="text-desc">Habla lenta, melodiosa y pausada. Escucho más de lo que hablo.</div>
+                            <select class="colK"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>8. Memoria</strong></td>
+                    <td>
+                        <div class="cell-content">
+                            <div class="text-desc">Aprendo muy rápido, pero olvido con la misma rapidez.</div>
+                            <select class="colV"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="cell-content">
+                            <div class="text-desc">Memoria clara, selectiva y organizada (puntos clave).</div>
+                            <select class="colP"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="cell-content">
+                            <div class="text-desc">Aprendo lento, pero una vez que lo internalizo, no lo olvido jamás.</div>
+                            <select class="colK"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>9. Emoción Positiva</strong></td>
+                    <td>
+                        <div class="cell-content">
+                            <div class="text-desc">Gran adaptabilidad, creatividad y entusiasmo por lo nuevo.</div>
+                            <select class="colV"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="cell-content">
+                            <div class="text-desc">Coraje, motivación, liderazgo y discernimiento.</div>
+                            <select class="colP"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="cell-content">
+                            <div class="text-desc">Amor, lealtad, estabilidad, compasión y contentamiento.</div>
+                            <select class="colK"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>10. Emoción en Estrés</strong></td>
+                    <td>
+                        <div class="cell-content">
+                            <div class="text-desc">Ansiedad, miedo, preocupación e indecisión.</div>
+                            <select class="colV"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="cell-content">
+                            <div class="text-desc">Ira, irritabilidad, impaciencia y exceso de crítica.</div>
+                            <select class="colP"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="cell-content">
+                            <div class="text-desc">Apego, melancolía, terquedad y resistencia al cambio.</div>
+                            <select class="colK"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="btn-container">
+            <button type="button" onclick="calcularResultados()">Calcular Resultado</button>
+        </div>
+    </form>
+
+    <div id="result-box">
+        <h3 id="result-title">Resultado de la Evaluación:</h3>
+        <p id="result-text"></p>
+        <div class="disclaimer">
+            La encuesta evalúa su estado de hoy. Las hierbas ayudaran a mejorar el equilibro. Es normal que si repite el test en tres meses, sus puntuaciones bi o tri-dóshicas puedan mutar hacia su equilibrio natural.
+        </div>
+    </div>
+</div>
+
+<script>
+function calcularResultados() {
+    let vata = 0, pitta = 0, kapha = 0;
+    
+    document.querySelectorAll('.colV').forEach(s => vata += parseInt(s.value));
+    document.querySelectorAll('.colP').forEach(s => pitta += parseInt(s.value));
+    document.querySelectorAll('.colK').forEach(s => kapha += parseInt(s.value));
+
+    // Base de datos de los textos explicativos solicitados
+    const descripciones = {
+        'Vata': '<strong>Vata:</strong> Energía del movimiento. Creativo, dinámico y cambiante. Tiende a la sequedad, el frío y la ansiedad cuando se desequilibra.',
+        'Pitta': '<strong>Pitta:</strong> Energía de la transformación. Intenso, enfocado y decidido. En desequilibrio puede manifestar irritabilidad, calor y exceso de exigencia.',
+        'Kapha': '<strong>Kapha:</strong> Energía de la estabilidad. Sereno, resistente y afectuoso. Cuando aumenta genera lentitud, apego y pesadez.',
+        'Pitta-Vata': '<strong>Pitta–Vata:</strong> Predomina la intensidad mental y la creatividad. Personas activas, rápidas y apasionadas, con tendencia al estrés, irritabilidad y agotamiento.',
+        'Vata-Pitta': '<strong>Vata–Pitta:</strong> Mente ágil y curiosa con fuerte impulso de acción. Sensibles al estrés, al desorden digestivo y a la sobrecarga mental.',
+        'Pitta-Kapha': '<strong>Pitta–Kapha:</strong> Combinación de determinación y estabilidad. Persistentes, organizados y resistentes, aunque pueden acumular tensión, rigidez o exceso de calor interno.',
+        'Kapha-Pitta': '<strong>Kapha–Pitta:</strong> Naturaleza calmada con gran capacidad de liderazgo. Constantes y protectores, pero con tendencia al apego y a la frustración contenida.',
+        'Vata-Kapha': '<strong>Vata–Kapha:</strong> Mezcla de sensibilidad y calma. Alternan momentos de entusiasmo con necesidad de estabilidad. Pueden oscilar entre ansiedad y apatía.',
+        'Kapha-Vata': '<strong>Kapha–Vata:</strong> Serenos y creativos, con buena empatía. Necesitan equilibrio entre movimiento y descanso para evitar dispersión o estancamiento.',
+        'Tridosha': '<strong>Pitta–Vata–Kapha (Tridosha):</strong> Constitución equilibrada donde coexisten movimiento, transformación y estabilidad. Adaptables y versátiles, aunque sensibles a desequilibrios cuando pierden rutina y armonía.'
+    };
+
+    let doshas = [
+        { id: 'Vata', name: 'Vata (Columna V)', score: vata },
+        { id: 'Pitta', name: 'Pitta (Columna P)', score: pitta },
+        { id: 'Kapha', name: 'Kapha (Columna K)', score: kapha }
+    ];
+    
+    // Ordenar de mayor a menor según el puntaje
+    doshas.sort((a, b) => b.score - a.score);
+
+    let max = doshas[0];
+    let mid = doshas[1];
+    let min = doshas[2];
+
+    let mensaje = "";
+    let claveExplicacion = "";
+    
+    let tablaPuntos = `<div class="scores-summary"><strong>Puntuación Total Obtenida:</strong><br>
+                       • Vata: ${vata} puntos<br>
+                       • Pitta: ${pitta} puntos<br>
+                       • Kapha: ${kapha} puntos</div><br>`;
+
+    // CRITERIOS LOGICOS
+    
+    // C. Perfil Tri-dóshico (Diferencia máxima entre los tres de 2 puntos o menos)
+    if ((max.score - min.score) <= 2) {
+        mensaje = `<strong>C. Perfil Tri-dóshico (Puntajes muy similares en las tres columnas)</strong><br>
+                   La diferencia entre las tres columnas es de 2 puntos o menos. Usted se encuentra en un estado Tridóshico.<br>` + tablaPuntos;
+        claveExplicacion = 'Tridosha';
+    }
+    // A. Dominancia Única (Monodóshica - Si supera al segundo por 5 o más puntos)
+    else if ((max.score - mid.score) >= 5) {
+        mensaje = `<strong>A. Dominancia Única (Monodóshica)</strong><br>
+                   Una columna supera a las otras por 5 puntos o más, el dosha que rige su estado es: <strong>${max.name}</strong>.<br>` + tablaPuntos;
+        claveExplicacion = max.id; // Puede ser 'Vata', 'Pitta' o 'Kapha'
+    }
+    // B. Perfil Bi-dóshico (Separados por menos de 4 puntos)
+    else if ((max.score - mid.score) < 4) {
+        mensaje = `<strong>B. Perfil Bi-dóshico</strong><br>
+                   Las dos columnas principales están separadas por menos de 4 puntos de diferencia. Su perfil es bi-dóshico, compuesto de forma predominante por: <strong>${max.name} y ${mid.name}</strong>. Las infusiones se diseñan buscando el equilibrio de ambos.<br>` + tablaPuntos;
+        // Construye la clave según el orden exacto (ej: 'Pitta-Vata' o 'Vata-Pitta')
+        claveExplicacion = `${max.id}-${mid.id}`;
+    }
+    // Caso intermedio/transición
+    else {
+        mensaje = `<strong>Perfil Mixto / De Transición</strong><br>
+                   Su dosha predominante actual es <strong>${max.name}</strong>, seguido por un perfil secundario en ${mid.name}.<br>` + tablaPuntos;
+        claveExplicacion = max.id;
+    }
+
+    // Obtener la explicación correspondiente
+    let textoExplicativo = descripciones[claveExplicacion] || "";
+    
+    if (textoExplicativo !== "") {
+        mensaje += `<div class="explanation-box"><strong>Significado de tu resultado:</strong><br>${textoExplicativo}</div>`;
+    }
+
+    document.getElementById('result-text').innerHTML = mensaje;
+    document.getElementById('result-box').style.display = 'block';
+    
+    document.getElementById('result-box').scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
